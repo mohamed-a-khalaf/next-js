@@ -1,1 +1,121 @@
 @import "tailwindcss";
+
+/* ───── Alex Eats design tokens (Sessions 6, 7 and 8) ─────
+   @theme tokens become utilities: bg-brand-navy, text-brand-sun, rounded-card, shadow-card, font-arabic … */
+@theme {
+  /* Brand */
+  --color-brand-navy: #0b3a6e;
+  --color-brand-navy-dark: #082b52;
+  --color-brand-teal: #4ba9c8;
+  --color-brand-sun: #e3b544;
+  --color-brand-sun-light: #f0c658;
+  --color-brand-red: #c93b32;
+  --color-brand-cream: #fbf6ea;
+  --color-brand-ink: #0e2238;
+  --color-brand-focus: #1f7fa6; /* focus ring that passes 3:1 on light surfaces */
+  /* Neutrals */
+  --color-muted: #5b6b7f;
+  --color-line: #d5dee8;
+  --color-price-bg: #fbf0d2;
+  /* Night mode (prefers-color-scheme: dark) */
+  --color-night: #0a1626;
+  --color-night-card: #13233a;
+  --color-mist: #e6edf5;
+  --color-sky: #8ec3ea;
+  /* Shape */
+  --radius-card: 1rem;
+  --shadow-card: 0 8px 24px -12px rgb(11 58 110 / 0.4);
+}
+
+@theme inline {
+  /* Type */
+  --font-sans: var(--font-ubuntu), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-ubuntu), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-ibm-plex-arabic), "Segoe UI", Tahoma, sans-serif;
+}
+
+/* Custom utilities: one job each, they work with every variant (hover:, md:, dark: …) */
+@utility text-heading {
+  color: var(--color-brand-navy);
+  @variant dark {
+    color: var(--color-sky);
+  }
+}
+@utility text-subtle {
+  color: var(--color-muted);
+  @variant dark {
+    color: color-mix(in oklab, var(--color-mist) 72%, transparent);
+  }
+}
+@utility price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-brand-navy);
+  @variant dark {
+    color: var(--color-sky);
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    scroll-behavior: smooth;
+  }
+  button:not(:disabled),
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  /* Never remove the focus ring: restyle it (Session 4 / WCAG 2.4.7). Sun on dark surfaces. */
+  :focus-visible {
+    outline: 3px solid var(--color-brand-focus);
+    outline-offset: 2px;
+    @variant dark {
+      outline-color: var(--color-brand-sun);
+    }
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-brand-sun);
+  }
+}
+
+/* @layer components, used sparingly (Session 8): only patterns repeated on many pages */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-center font-bold transition duration-150 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand-sun text-brand-ink hover:bg-brand-sun-light;
+  }
+  .btn-navy {
+    @apply bg-brand-navy text-white hover:bg-brand-navy-dark dark:bg-sky dark:text-night dark:hover:bg-white;
+  }
+  .btn-ghost {
+    @apply border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white dark:border-sky dark:text-sky dark:hover:bg-sky dark:hover:text-night;
+  }
+  .btn-ghost-light {
+    @apply border-2 border-white/80 text-white hover:bg-white hover:text-brand-navy;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-price-bg px-3 py-1 text-sm font-semibold text-brand-navy dark:bg-white/10 dark:text-sky;
+  }
+  .card {
+    @apply rounded-card bg-white shadow-card dark:bg-night-card dark:shadow-none dark:ring-1 dark:ring-white/10;
+  }
+  .nav-link {
+    @apply rounded-lg px-3 py-2 font-medium hover:bg-white/10 hover:text-brand-sun aria-[current=page]:bg-white/15 aria-[current=page]:text-brand-sun;
+  }
+  .field {
+    @apply block min-h-11 w-full rounded-xl border-2 border-line bg-white px-3 py-2 text-brand-ink placeholder:text-muted dark:border-white/25 dark:bg-night dark:text-mist dark:placeholder:text-mist/60;
+  }
+  .label {
+    @apply mb-1 block font-bold;
+  }
+  .hint {
+    @apply mt-1 text-sm text-subtle;
+  }
+  .error {
+    @apply mt-1 text-sm font-bold text-brand-red dark:text-red-300;
+  }
+}
